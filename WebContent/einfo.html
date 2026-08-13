@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Information - Disaster Management</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a2980, #26d0ce);
+      color: #222;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .header {
+      background: rgba(0, 0, 0, 0.85);
+      color: white;
+      padding: 25px 20px;
+      text-align: center;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.1' d='M0,128L48,117.3C96,107,192,85,288,112C384,139,480,213,576,224C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: bottom;
+    }
+    
+    .header-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .header h1 {
+      margin-bottom: 10px;
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    
+    .header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      border-top: 5px solid #ff9800;
+    }
+    
+    .info-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, rgba(255,152,0,0.1) 0%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .info-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+    
+    .info-card:hover::before {
+      opacity: 1;
+    }
+
+    .info-card h2 {
+      margin-top: 0;
+      color: #d32f2f;
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f5f5f5;
+    }
+
+    .info-card h2 i {
+      margin-right: 12px;
+      color: #ff9800;
+      font-size: 1.8rem;
+    }
+
+    .info-card p {
+      line-height: 1.7;
+      margin: 15px 0;
+      color: #444;
+    }
+
+    .tips {
+      margin-top: 15px;
+      padding-left: 20px;
+    }
+
+    .tips li {
+      margin: 10px 0;
+      position: relative;
+      list-style: none;
+      padding-left: 30px;
+    }
+    
+    .tips li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #4CAF50;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .emergency-contact {
+      background: linear-gradient(135deg, #ff4e50, #f9d423);
+      border-radius: 15px;
+      padding: 30px;
+      margin: 40px 0;
+      text-align: center;
+      color: white;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .emergency-contact h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+    
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+    
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      background: white;
+      color: #d32f2f;
+      text-decoration: none;
+      padding: 15px 25px;
+      border-radius: 50px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .contact-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    .contact-btn i {
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.9);
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 60px;
+      font-size: 1rem;
+    }
+    
+    .disaster-types {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 40px 0;
+    }
+    
+    .disaster-type {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .disaster-type:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .disaster-type i {
+      font-size: 2.5rem;
+      color: #ff9800;
+      margin-bottom: 15px;
+    }
+    
+    .disaster-type h3 {
+      color: #d32f2f;
+      margin-bottom: 10px;
+    }
+    
+    .emergency-kit {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      margin: 40px 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .emergency-kit h2 {
+      color: #d32f2f;
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 2rem;
+    }
+    
+    .kit-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    
+    .kit-item {
+      text-align: center;
+      padding: 15px;
+      border-radius: 10px;
+      background: #f9f9f9;
+      transition: all 0.3s ease;
+    }
+    
+    .kit-item:hover {
+      background: #fff4e5;
+      transform: scale(1.05);
+    }
+    
+    .kit-item i {
+      font-size: 2rem;
+      color: #ff9800;
+      margin-bottom: 10px;
+    }
+    
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 2rem;
+      }
+      
+      .contact-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .contact-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+    
+    /* Animation for cards */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .info-card {
+      animation: fadeIn 0.5s ease forwards;
+    }
+    
+    .info-card:nth-child(2) { animation-delay: 0.1s; }
+    .info-card:nth-child(3) { animation-delay: 0.2s; }
+    .info-card:nth-child(4) { animation-delay: 0.3s; }
+    .info-card:nth-child(5) { animation-delay: 0.4s; }
+    .info-card:nth-child(6) { animation-delay: 0.5s; }
+    
+    /* Emergency ribbon */
+    .emergency-ribbon {
+      background: #d32f2f;
+      color: white;
+      padding: 10px 0;
+      text-align: center;
+      font-weight: bold;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="emergency-ribbon">
+    <i class="fas fa-exclamation-circle"></i> EMERGENCY HOTLINE: 911 | DISASTER MANAGEMENT: 108
+  </div>
+
+  <header>
+    <div class="header-content">
+      <h1><i class="fas fa-exclamation-triangle"></i> Emergency Information Center</h1>
+      <p>Your comprehensive guide to staying safe during disasters and emergencies</p>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <div class="emergency-contact">
+      <h2>Immediate Emergency Assistance</h2>
+      <p>If you are in immediate danger, call your local emergency number right away</p>
+      <div class="contact-buttons">
+        <a href="tel:911" class="contact-btn"><i class="fas fa-phone"></i> Call 911</a>
+        <a href="tel:108" class="contact-btn"><i class="fas fa-ambulance"></i> Disaster Helpline</a>
+        <a href="#" class="contact-btn"><i class="fas fa-map-marker-alt"></i> Nearest Shelter</a>
+      </div>
+    </div>
+
+    <h2 style="text-align: center; color: white; margin: 40px 0 30px; font-size: 2rem;">Emergency Guidelines</h2>
+
+    <div class="emergency-grid">
+      <!-- Earthquake -->
+      <div class="info-card">
+        <h2><i class="fas fa-house-damage"></i> Earthquake Response</h2>
+        <p>During an earthquake, staying calm and following safety protocols can save lives.</p>
+        <ul class="tips">
+          <li>Drop, Cover, and Hold under sturdy furniture.</li>
+          <li>Stay away from glass windows, mirrors, and heavy objects.</li>
+          <li>If outside, move to an open space away from buildings and power lines.</li>
+          <li>If driving, pull over to a clear location and stay in your vehicle.</li>
+          <li>After shaking stops, check for injuries and damage carefully.</li>
+        </ul>
+      </div>
+
+      <!-- Flood -->
+      <div class="info-card">
+        <h2><i class="fas fa-water"></i> Flood Safety</h2>
+        <p>Floods can strike quickly. Know your surroundings and act fast.</p>
+        <ul class="tips">
+          <li>Move to higher ground immediately.</li>
+          <li>Do not walk or drive through floodwaters.</li>
+          <li>Listen to emergency broadcasts for updates.</li>
+          <li>Evacuate if instructed to do so.</li>
+          <li>Avoid contact with floodwater as it may be contaminated.</li>
+        </ul>
+      </div>
+
+      <!-- Fire -->
+      <div class="info-card">
+        <h2><i class="fas fa-fire-extinguisher"></i> Fire Emergency</h2>
+        <p>When fire breaks out, quick response is critical.</p>
+        <ul class="tips">
+          <li>Use the nearest fire exit, don't use elevators.</li>
+          <li>If smoke is present, stay low to the ground.</li>
+          <li>Call fire services immediately after reaching safety.</li>
+          <li>Feel doors with the back of your hand before opening.</li>
+          <li>Stop, drop, and roll if your clothes catch fire.</li>
+        </ul>
+      </div>
+
+      <!-- Medical -->
+      <div class="info-card">
+        <h2><i class="fas fa-briefcase-medical"></i> Medical Emergencies</h2>
+        <p>In case of injury or health emergencies, ensure timely medical help.</p>
+        <ul class="tips">
+          <li>Call your local emergency number immediately.</li>
+          <li>Provide first aid if trained and necessary.</li>
+          <li>Stay calm and reassure the injured person until help arrives.</li>
+          <li>Don't move someone with serious injuries unless necessary.</li>
+          <li>Keep a well-stocked first aid kit accessible at all times.</li>
+        </ul>
+      </div>
+
+      <!-- Storm -->
+      <div class="info-card">
+        <h2><i class="fas fa-wind"></i> Storm Safety</h2>
+        <p>Severe weather requires preparation and caution.</p>
+        <ul class="tips">
+          <li>Stay indoors during severe storms.</li>
+          <li>Avoid windows and seek shelter in a basement or interior room.</li>
+          <li>Have a battery-powered weather radio for updates.</li>
+          <li>Prepare for power outages with flashlights and batteries.</li>
+          <li>After the storm, watch out for downed power lines.</li>
+        </ul>
+      </div>
+
+      <!-- Extreme Heat -->
+      <div class="info-card">
+        <h2><i class="fas fa-temperature-high"></i> Extreme Heat</h2>
+        <p>Heat-related illnesses can be dangerous during extreme temperatures.</p>
+        <ul class="tips">
+          <li>Stay hydrated with water, avoid alcohol and caffeine.</li>
+          <li>Stay in air-conditioned spaces as much as possible.</li>
+          <li>Wear lightweight, light-colored, loose-fitting clothing.</li>
+          <li>Never leave children or pets in parked vehicles.</li>
+          <li>Check on elderly neighbors and relatives.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="emergency-kit">
+      <h2><i class="fas fa-first-aid"></i> Emergency Preparedness Kit</h2>
+      <p style="text-align: center; margin-bottom: 25px;">Every household should have these essential items ready</p>
+      <div class="kit-items">
+        <div class="kit-item">
+          <i class="fas fa-tint"></i>
+          <h3>Water</h3>
+          <p>1 gallon per person per day</p>
+        </div>
+        <div class="kit-item">
+          <i class="fas fa-utensils"></i>
+          <h3>Non-perishable Food</h3>
+          <p>3-day supply</p>
+        </div>
+        <div class="kit-item">
+          <i class="fas fa-first-aid"></i>
+          <h3>First Aid Kit</h3>
+          <p>Fully stocked</p>
+        </div>
+        <div class="kit-item">
+          <i class="fas fa-lightbulb"></i>
+          <h3>Flashlight</h3>
+          <p>With extra batteries</p>
+        </div>
+        <div class="kit-item">
+          <i class="fas fa-radio"></i>
+          <h3>Battery Radio</h3>
+          <p>For emergency updates</p>
+        </div>
+        <div class="kit-item">
+          <i class="fas fa-file-medical"></i>
+          <h3>Important Documents</h3>
+          <p>In waterproof container</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="text-align: center; color: white; margin: 40px 0 30px; font-size: 2rem;">Additional Disaster Types</h2>
+
+    <div class="disaster-types">
+      <div class="disaster-type">
+        <i class="fas fa-volcano"></i>
+        <h3>Volcanic Eruption</h3>
+        <p>Evacuate if advised, protect from ash fall</p>
+      </div>
+      <div class="disaster-type">
+        <i class="fas fa-mountain"></i>
+        <h3>Landslide</h3>
+        <p>Move away from slope paths, listen for unusual sounds</p>
+      </div>
+      <div class="disaster-type">
+        <i class="fas fa-biohazard"></i>
+        <h3>Chemical Emergency</h3>
+        <p>Shelter in place, seal rooms if instructed</p>
+      </div>
+      <div class="disaster-type">
+        <i class="fas fa-virus"></i>
+        <h3>Pandemic</h3>
+        <p>Practice hygiene, follow health guidelines</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Disaster Management Project © 2025 | Stay Safe, Stay Alert, Stay Prepared</p>
+    <p>This information is regularly updated. Last update: October 28, 2025</p>
+  </footer>
+
+</body>
+</html>
